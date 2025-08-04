@@ -14,27 +14,28 @@ import { Role } from './entities/user.entity';
 @ApiBearerAuth()
 export class UserController {
   constructor(private readonly userService: UserService) {}
-  @Post('/Organization')
-  async createOrganization(@Body() createOrganizatinDto:CreatOrganizationDto) {
-    return this.userService.createOrganization(createOrganizatinDto);
-  }
 
-  @Get('/Organization')
-  async getAllOrganizations() {
-    return this.userService.getAllOrganizations();
-  }
-  @Get('/Organization/:id')
-  async getOrganizationById(@Param('id') id: number) {
-    return this.userService.getOrganizationById(id);
-  }
-  @Patch('/Organization/:id')
-  async updateOrganization(@Param('id') id: number, @Body() updateUserDto: UpdateUserDto) {
-    return this.userService.updateOrganization(id, updateUserDto);
-  }
-  @Delete('/Organization/:id')
-  async removeOrganization(@Param('id') id: number) {
-    return this.userService.removeOrganization(id);
-  }
+  // @Post('/Organization')
+  // async createOrganization(@Body() createOrganizatinDto:CreatOrganizationDto) {
+  //   return this.userService.createOrganization(createOrganizatinDto);
+  // }
+
+  // @Get('/Organization')
+  // async getAllOrganizations() {
+  //   return this.userService.getAllOrganizations();
+  // }
+  // @Get('/Organization/:id')
+  // async getOrganizationById(@Param('id') id: number) {
+  //   return this.userService.getOrganizationById(id);
+  // }
+  // @Patch('/Organization/:id')
+  // async updateOrganization(@Param('id') id: number, @Body() updateUserDto: UpdateUserDto) {
+  //   return this.userService.updateOrganization(id, updateUserDto);
+  // }
+  // @Delete('/Organization/:id')
+  // async removeOrganization(@Param('id') id: number) {
+  //   return this.userService.removeOrganization(id);
+  // }
 
   @ApiBody(UserSwaggerSchema.createUserBody)
   @Post()
@@ -46,12 +47,15 @@ export class UserController {
     return this.userService.create(createUserDto);
   }
 
-
-
   @Get()
-  findAll(@Query('role') role: Role) {
-    return this.userService.findAll(role);
+  findAll(){
+    return this.userService.findAll();
   }
+
+  // @Get()
+  // findAll(@Query('role') role: Role) {
+  //   return this.userService.findAll(role);
+  // }
 
   @Get(':id')
   findOne(@Param('id') id: string) {

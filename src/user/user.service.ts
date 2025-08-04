@@ -2,8 +2,9 @@ import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { InjectRepository } from '@nestjs/typeorm';
+import { Repository, In } from 'typeorm';
 import { Role, User } from './entities/user.entity';
-import { In, Repository } from 'typeorm';
+
 import { Organization } from './entities/organization.entity';
 import { CreatOrganizationDto } from './dto/create-organization.dto';
 import { UpdateOrganizationDto } from './dto/update-organization.dto';
@@ -19,32 +20,41 @@ export class UserService {
 async  create(createUserDto: CreateUserDto) {
     return await this.usersRepository.save(createUserDto);
   }
-  async getAllOrganizations() {
-    return await this.organizationRepository.find();
-  }
- async getOrganizationById(id: number) {
-    return await this.organizationRepository.findOne({where:{id}});
-  }
+//   async getAllOrganizations() {
+//     return await this.organizationRepository.find();
+//   }
+//  async getOrganizationById(id: number) {
+//     return await this.organizationRepository.findOne({where:{id}});
+//   }
 
-  async updateOrganization(id: number, updateUserDto: UpdateOrganizationDto) {
-    return await this.organizationRepository.update(id, updateUserDto);
-  }
+//   async updateOrganization(id: number, updateUserDto: UpdateOrganizationDto) {
+//     return await this.organizationRepository.update(id, updateUserDto);
+//   }
 
-  async removeOrganization(id: number) {
-    return await this.organizationRepository.delete(id);
-  }
+//   async removeOrganization(id: number) {
+//     return await this.organizationRepository.delete(id);
+//   }
 
-  async createOrganization(createOrganizationDto: CreatOrganizationDto) {
-    return await this.organizationRepository.save(createOrganizationDto);
-  }
+//   async createOrganization(createOrganizationDto: CreatOrganizationDto) {
+//     return await this.organizationRepository.save(createOrganizationDto);
+//   }
 
- async findAll(role:Role) {
-   return await this.usersRepository.find({
-    where: {
-      role
-    }
+  //get users by role 
 
-   });
+//  async findAll(role:Role) {
+//    return await this.usersRepository.find({
+//     where: {
+//       role
+//     }
+
+//    });
+//   }
+
+
+//finds all without role or anything 
+
+   async findAll() {
+   return await this.usersRepository.find();
   }
 
   async findByEmail(email: string) {
